@@ -1,11 +1,12 @@
 package com.epicness.fundamentals.logic.fallingblocks;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
+/** Deterministic scenarios that use the engine's package-private board and scoring APIs. */
+public final class TetrisChecks {
 
-public final class TetrisVerification {
-    public static void main(String[] args) throws Exception {
-        FallingBlocksRules<Tetromino> rules = TetrisPresets.leagueInspired(new SrsPlusKickTable(Files.readString(Path.of(args[0]))));
+    private TetrisChecks() {
+    }
+
+    public static void run(FallingBlocksRules<Tetromino> rules) {
         bags();
         kicks(rules);
         lines(rules);
@@ -15,7 +16,6 @@ public final class TetrisVerification {
         spins(rules);
         blockOut(rules);
         customRules();
-        System.out.println("Passed seeded bags, SRS+ kicks, line clears, hold, resize, timing, attack and custom-rules checks");
     }
 
     private static void bags() {

@@ -5,3 +5,4 @@ After libGDX initializes, use `TetrisPresets.leagueInspired()` and a fresh `Tetr
 The core JAR includes the table. For HTML/GWT, copy it to `assets/fundamentals/tetris/srs-plus.properties` in your app so libGDX can preload it.
 
 Run `./gradlew :core:verifyTetris` for headless checks of the engine and bundled kick table.
+To run the same checks with an active libGDX backend, call `TetrisVerification.verify()` after libGDX initializes.

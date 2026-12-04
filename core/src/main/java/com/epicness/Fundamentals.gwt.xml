@@ -3,7 +3,6 @@
 <module>
   <inherits name="com.badlogic.gdx.controllers" />
   <source path="">
-    <exclude name="fundamentals/logic/fallingblocks/TetrisVerification.java" />
     <exclude name="super/**" />
   </source>
   <super-source path="super" />
