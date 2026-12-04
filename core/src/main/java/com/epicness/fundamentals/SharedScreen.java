@@ -5,6 +5,7 @@ import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH
 
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.epicness.fundamentals.automation.AutomationDirector;
 import com.epicness.fundamentals.logic.Logic;
 import com.epicness.fundamentals.rendering.Renderer;
 
@@ -27,6 +28,7 @@ public class SharedScreen extends ScreenAdapter {
     public void render(float delta) {
         logic.update();
         renderer.render();
+        AutomationDirector.get().postRender();
     }
 
     @Override
