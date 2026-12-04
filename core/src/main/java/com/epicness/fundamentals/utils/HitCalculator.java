@@ -1,7 +1,7 @@
 package com.epicness.fundamentals.utils;
 
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
+import static com.epicness.fundamentals.constants.SharedConstants.DEFAULT_VIEWPORT_HEIGHT;
+import static com.epicness.fundamentals.constants.SharedConstants.DEFAULT_VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
@@ -42,8 +42,8 @@ public class HitCalculator {
 
         circlePoint.set(intersection.x - cylinder.getX(), intersection.z - cylinder.getZ());
         angle = (circlePoint.angleDeg() % 90f + cylinder.getYRotation() % 90f) % 90f;
-        x = MathUtils.map(90f, 0f, 0f, VIEWPORT_WIDTH, angle) + xOffset;
-        y = MathUtils.map(minY, maxY, 0f, VIEWPORT_HEIGHT, intersection.y) + yOffset;
+        x = MathUtils.map(90f, 0f, 0f, DEFAULT_VIEWPORT_WIDTH, angle) + xOffset;
+        y = MathUtils.map(minY, maxY, 0f, DEFAULT_VIEWPORT_HEIGHT, intersection.y) + yOffset;
 
         hit.setLocation(x, y);
     }
@@ -61,8 +61,8 @@ public class HitCalculator {
         yDelta = plane.getZ() - intersection.z;
         distance = (float) Math.sqrt(xDelta * xDelta + yDelta * yDelta) * sign;
         float halfWidth = plane.getWidth() * 0.5f;
-        x = MathUtils.map(-halfWidth, halfWidth, 0f, VIEWPORT_WIDTH, distance) + xOffset;
-        y = MathUtils.map(minY, maxY, 0f, VIEWPORT_HEIGHT, intersection.y) + yOffset;
+        x = MathUtils.map(-halfWidth, halfWidth, 0f, DEFAULT_VIEWPORT_WIDTH, distance) + xOffset;
+        y = MathUtils.map(minY, maxY, 0f, DEFAULT_VIEWPORT_HEIGHT, intersection.y) + yOffset;
 
         hit.setLocation(x, y);
     }
