@@ -1,11 +1,20 @@
 package com.epicness.fundamentals.utils;
 
+import com.badlogic.gdx.utils.DelayedRemovalArray;
 import com.badlogic.gdx.utils.SnapshotArray;
 
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class ArrayUtils {
+
+    public static <T> void loopArray(DelayedRemovalArray<T> array, Consumer<T> consumer) {
+        array.begin();
+        for (int i = 0, n = array.size; i < n; i++) {
+            consumer.accept(array.get(i));
+        }
+        array.end();
+    }
 
     public static <T> void loopArray(SnapshotArray<T> snapArray, Consumer<T> consumer) {
         T[] array = snapArray.begin();

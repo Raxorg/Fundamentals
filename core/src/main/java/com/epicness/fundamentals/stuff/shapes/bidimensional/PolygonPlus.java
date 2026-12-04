@@ -10,8 +10,6 @@ import com.epicness.fundamentals.stuff.interfaces.Movable;
 import com.epicness.fundamentals.stuff.interfaces.Rotatable;
 import com.epicness.fundamentals.stuff.interfaces.ShapeDrawable;
 
-import space.earlygrey.shapedrawer.ShapeDrawer;
-
 public class PolygonPlus extends Polygon implements ShapeDrawable, Movable, Rotatable {
 
     private final Color borderColor, fillColor;
@@ -24,6 +22,10 @@ public class PolygonPlus extends Polygon implements ShapeDrawable, Movable, Rota
         this.thickness = thickness;
     }
 
+    public PolygonPlus(float[] vertices, Color borderColor, Color fillColor) {
+        this(vertices, 3f, borderColor, fillColor);
+    }
+
     public PolygonPlus(float[] vertices, float thickness) {
         this(vertices, thickness, new Color(1f, 1f, 1f, 1f), new Color(1f, 1f, 1f, 1f));
     }
@@ -32,29 +34,23 @@ public class PolygonPlus extends Polygon implements ShapeDrawable, Movable, Rota
         this(vertices, 3f);
     }
 
-    public void drawFilled(ShapeDrawer shapeDrawer) {
-        float oldColor = shapeDrawer.setColor(fillColor);
-        shapeDrawer.filledPolygon(this);
-        shapeDrawer.setColor(oldColor);
+    public void drawFill(ShapeDrawerPlus shapeDrawer) {
+        shapeDrawer.filledPolygon(this, fillColor);
     }
 
-    public void drawBorder(ShapeDrawer shapeDrawer) {
-        float oldColor = shapeDrawer.setColor(borderColor);
-        shapeDrawer.polygon(this, thickness);
-        shapeDrawer.setColor(oldColor);
+    public void drawBorder(ShapeDrawerPlus shapeDrawer) {
+        shapeDrawer.polygon(this, borderColor, thickness);
     }
 
     @Override
     public void draw(ShapeDrawerPlus shapeDrawer) {
-        drawFilled(shapeDrawer);
+        drawFill(shapeDrawer);
         drawBorder(shapeDrawer);
     }
 
     @Override
     public void drawDebug(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer) {
-        float oldColor = shapeDrawer.setColor(WHITE);
-        shapeDrawer.polygon(this, 1.5f);
-        shapeDrawer.setColor(oldColor);
+        shapeDrawer.polygon(this, WHITE, 1.5f);
     }
 
     @Override
@@ -78,6 +74,10 @@ public class PolygonPlus extends Polygon implements ShapeDrawable, Movable, Rota
     public void setColor(Color color) {
         setBorderColor(color);
         setFillColor(color);
+    }
+
+    public float getThickness() {
+        return thickness;
     }
 
     public void setThickness(float thickness) {

@@ -28,8 +28,12 @@ public abstract class Renderer<S extends Stuff<?>> {
     protected final ShapeDrawerPlus shapeDrawer;
 
     public Renderer() {
+        this(new SpriteBatch());
+    }
+
+    protected Renderer(SpriteBatch customBatch) {
         viewport = new ExtendViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
-        spriteBatch = new SpriteBatch();
+        spriteBatch = customBatch;
         shapeRenderer = new ShapeRendererPlus();
         shapeRenderer.setAutoShapeType(true);
         shapeDrawer = new ShapeDrawerPlus(spriteBatch, new TextureAtlas(SPRITESNEAREST_ATLAS.fileName).createSprite("pixel"));
