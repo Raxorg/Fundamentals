@@ -12,6 +12,29 @@ dependencies {
 
 java { withSourcesJar() }
 
+tasks.named('processResources') {
+  from(rootProject.file('assets')) {
+    include 'fundamentals/tetris/srs-plus.properties'
+  }
+}
+
+tasks.named('jar') {
+  exclude 'com/epicness/fundamentals/logic/fallingblocks/TetrisVerification.class',
+          'com/epicness/fundamentals/logic/fallingblocks/TetrisVerification$*.class'
+}
+
+tasks.named('sourcesJar') {
+  exclude 'com/epicness/fundamentals/logic/fallingblocks/TetrisVerification.java'
+}
+
+tasks.register('verifyTetris', JavaExec) {
+  group = 'verification'
+  description = 'Checks the falling-block engine with deterministic playfields and seeds.'
+  classpath = sourceSets.main.output
+  mainClass = 'com.epicness.fundamentals.logic.fallingblocks.TetrisVerification'
+  args new File(sourceSets.main.output.resourcesDir, 'fundamentals/tetris/srs-plus.properties')
+}
+
 publishing {
   publications {
     gpr(MavenPublication) {

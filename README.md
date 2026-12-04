@@ -12,6 +12,14 @@ This template contains the fundamentals package which comes packed with a ton of
 - Various useful utils
 - And much more
 
+## Falling-block games
+
+After libGDX initializes, use `TetrisPresets.leagueInspired()` and a fresh `TetrisPresets.newBag()` for each `FallingBlocksEngine`. The preset loads the default SRS+ offsets from [`fundamentals/tetris/srs-plus.properties`](assets/fundamentals/tetris/srs-plus.properties). To supply your own rotation policy or use the engine outside libGDX, pass a kick policy to `TetrisPresets.leagueInspired(kicks)`.
+
+The core JAR includes the table. For HTML/GWT, copy it to `assets/fundamentals/tetris/srs-plus.properties` in your app so libGDX can preload it.
+
+Run `./gradlew :core:verifyTetris` for headless checks of the engine and bundled kick table.
+
 ## Platforms
 
 - `core`: Main module with the application logic shared by all platforms.
