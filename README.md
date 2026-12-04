@@ -19,6 +19,16 @@ This template contains the fundamentals package which comes packed with a ton of
 - `android`: Android mobile platform. Needs Android SDK.
 - `html`: Web platform using GWT and WebGL. Supports only Java projects.
 
+## Library assets
+
+The Fundamentals JAR contains the shared assets for desktop. In HTML builds, the `com.epicness.Fundamentals` GWT module registers them for preloading.
+
+In the Android module, add the companion AAR using the same coordinates and version as your Fundamentals dependency, with the `android-assets` classifier. For example, with the Maven publication in this repository:
+
+```groovy
+implementation "io.github.raxorg:fundamentals:0.1.0:android-assets@aar"
+```
+
 ## Gradle
 
 This project uses [Gradle](http://gradle.org/) to manage dependencies.

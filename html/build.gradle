@@ -134,6 +134,8 @@ task dist(dependsOn: [clean, compileGwt]) {
   }
 }
 
+sourceSets.main.compileClasspath += files(project(':core').tasks.named('processResources'))
+
 task addSource {
   doLast {
     sourceSets.main.compileClasspath += files(project(':core').sourceSets.main.allSource.srcDirs)
@@ -151,6 +153,7 @@ task distZip(type: Zip, dependsOn: dist) {
 tasks.compileGwt.dependsOn(addSource)
 tasks.draftCompileGwt.dependsOn(addSource)
 tasks.checkGwt.dependsOn(addSource)
+tasks.superDev.dependsOn(addSource)
 
 java.sourceCompatibility = JavaVersion.VERSION_11
 java.targetCompatibility = JavaVersion.VERSION_11

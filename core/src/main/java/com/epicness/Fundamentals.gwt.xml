@@ -1,10 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE module PUBLIC "-//Google Inc.//DTD Google Web Toolkit 2.10.0//EN" "http://www.gwtproject.org/doctype/2.10.0/gwt-module.dtd">
 <module>
+  <inherits name="com.badlogic.gdx" />
   <inherits name="com.badlogic.gdx.controllers" />
   <source path="">
     <exclude name="super/**" />
   </source>
   <super-source path="super" />
 
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/atlases/spritesLinear.atlas" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/atlases/spritesLinear.png" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/atlases/spritesNearest.atlas" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/atlases/spritesNearest.png" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/audio/beep.swav" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/audio/beep.wav" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/audio/shortLaser.swav" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/audio/shortLaser.wav" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/fonts/pixelFont.fnt" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/fonts/pixelFont.png" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/fonts/timesSquare.fnt" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/fonts/timesSquare.png" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/shaders/bloom_combine.frag" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/shaders/dual_kawase_down.frag" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/shaders/dual_kawase_up.frag" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/shaders/red.frag" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/shaders/redChannel.frag" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/shaders/redLerp.frag" />
+  <extend-configuration-property name="gdx.files.classpath" value="fundamentals/tetris/srs-plus.properties" />
 </module>

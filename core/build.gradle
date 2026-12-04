@@ -1,6 +1,9 @@
 apply plugin: 'maven-publish'
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 
+def releaseVersion = '0.1.0'
+def fundamentalsAssets = fileTree(rootProject.file('assets')) { include 'fundamentals/**' }
+
 dependencies {
   api "com.badlogicgames.gdx-controllers:gdx-controllers-core:$gdxControllersVersion"
   api "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
@@ -13,16 +16,23 @@ dependencies {
 java { withSourcesJar() }
 
 tasks.named('processResources') {
-  from(rootProject.file('assets')) {
-    include 'fundamentals/shaders/bloom_combine.frag',
-            'fundamentals/shaders/dual_kawase_down.frag',
-            'fundamentals/shaders/dual_kawase_up.frag'
-    include 'fundamentals/tetris/srs-plus.properties'
-  }
+  from fundamentalsAssets
 }
 
 tasks.named('jar') {
   exclude 'com/epicness/super/**'
+}
+
+def androidAssetsAar = tasks.register('androidAssetsAar', Zip) {
+  archiveBaseName = 'fundamentals'
+  archiveClassifier = 'android-assets'
+  archiveVersion = releaseVersion
+  archiveExtension = 'aar'
+  destinationDirectory = layout.buildDirectory.dir('libs')
+  preserveFileTimestamps = false
+  reproducibleFileOrder = true
+  from 'src/androidAssets/AndroidManifest.xml'
+  into('assets') { from fundamentalsAssets }
 }
 
 tasks.register('verifyTetris', JavaExec) {
@@ -39,7 +49,8 @@ publishing {
       from components.java
       groupId = 'io.github.raxorg'
       artifactId = 'fundamentals'
-      version = '0.1.0'
+      version = releaseVersion
+      artifact androidAssetsAar
     }
   }
 }

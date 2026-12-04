@@ -11,7 +11,7 @@
   <inherits name="com.epicness.Fundamentals" />
   <inherits name="space.earlygrey.shapedrawer" />
   <entry-point class="com.epicness.fundamentals.gwt.GwtLauncher" />
-  <set-configuration-property name="gdx.assetpath" value="../assets" />
+  <set-configuration-property name="gdx.assetpath" value="src/main/assets" />
   <set-configuration-property name="xsiframe.failIfScriptTag" value="FALSE"/>
   <!-- These two lines reduce the work GWT has to do during compilation and also shrink output size. -->
   <set-property name="user.agent" value="gecko1_8, safari"/>
