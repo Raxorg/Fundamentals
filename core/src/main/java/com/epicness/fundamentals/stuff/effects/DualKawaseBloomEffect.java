@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.GL20;
 import com.crashinvaders.vfx.VfxRenderContext;
 import com.crashinvaders.vfx.effects.ChainVfxEffect;
 import com.crashinvaders.vfx.effects.CompositeVfxEffect;
-import com.crashinvaders.vfx.effects.util.CombineEffect;
 import com.crashinvaders.vfx.effects.util.CopyEffect;
 import com.crashinvaders.vfx.effects.util.GammaThresholdEffect;
 import com.crashinvaders.vfx.framebuffer.VfxFrameBuffer;
@@ -16,13 +15,13 @@ public class DualKawaseBloomEffect extends CompositeVfxEffect implements ChainVf
     private final CopyEffect copy;
     private final DualKawaseBlurEffect blur;
     private final GammaThresholdEffect threshold;
-    private final CombineEffect combine;
+    private final DualKawaseCombineEffect combine;
 
     public DualKawaseBloomEffect() {
         copy = register(new CopyEffect());
         blur = register(new DualKawaseBlurEffect());
         threshold = register(new GammaThresholdEffect(GammaThresholdEffect.Type.RGBA));
-        combine = register(new CombineEffect());
+        combine = register(new DualKawaseCombineEffect());
 
         // Defaults matching stock BloomEffect:
         threshold.setGamma(0.85f);

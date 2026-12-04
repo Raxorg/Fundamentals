@@ -1,13 +1,11 @@
 package com.epicness.fundamentals.stuff.effects;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Vector2;
 import com.crashinvaders.vfx.VfxRenderContext;
 import com.crashinvaders.vfx.effects.ChainVfxEffect;
 import com.crashinvaders.vfx.effects.ShaderVfxEffect;
 import com.crashinvaders.vfx.framebuffer.VfxFrameBuffer;
 import com.crashinvaders.vfx.framebuffer.VfxPingPongWrapper;
-import com.crashinvaders.vfx.gl.VfxGLUtils;
 
 public class DualKawaseDownsampleEffect extends ShaderVfxEffect implements ChainVfxEffect {
 
@@ -19,10 +17,7 @@ public class DualKawaseDownsampleEffect extends ShaderVfxEffect implements Chain
     private float offset = 1f;
 
     public DualKawaseDownsampleEffect() {
-        super(VfxGLUtils.compileShader(
-            Gdx.files.classpath("gdxvfx/shaders/screenspace.vert"),
-            Gdx.files.internal("fundamentals/shaders/dual_kawase_down.frag")
-        ));
+        super(DualKawaseShaders.compile("dual_kawase_down.frag"));
         rebind();
     }
 
