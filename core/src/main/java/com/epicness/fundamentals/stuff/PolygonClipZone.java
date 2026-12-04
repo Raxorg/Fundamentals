@@ -8,6 +8,8 @@ import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.interfaces.Rotatable;
 import com.epicness.fundamentals.stuff.interfaces.Transformable;
 
+import java.util.Arrays;
+
 /**
  * A convex clip region that is moved and rotated like a sprite.
  * <p>
@@ -64,7 +66,7 @@ public final class PolygonClipZone implements Transformable {
         baseWidth = width = boundsWidth;
         baseHeight = height = boundsHeight;
         vertexCount = shape.length >> 1;
-        outline = new Polygon(baseShape.clone());
+        outline = new Polygon(Arrays.copyOf(baseShape, baseShape.length));
         outline.setOrigin(width * 0.5f, height * 0.5f); // rotate around the center by default
         outline.setPosition(x, y);
         clipper = new PolygonSpriteClipper(vertexCount);

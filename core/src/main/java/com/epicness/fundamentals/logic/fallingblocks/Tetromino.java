@@ -1,5 +1,7 @@
 package com.epicness.fundamentals.logic.fallingblocks;
 
+import java.util.Arrays;
+
 /** The seven tetromino shapes with coordinates relative to the rotation origin. */
 public enum Tetromino implements BlockPiece {
     Z(3, -1,1, 0,1, 0,0, 1,0),
@@ -16,7 +18,7 @@ public enum Tetromino implements BlockPiece {
         cells[0] = spawn;
         for (int r = 1; r < 4; r++) {
             int[] previous = cells[r - 1];
-            int[] rotated = previous.clone();
+            int[] rotated = Arrays.copyOf(previous, previous.length);
             for (int i = 0; i < rotated.length; i += 2) {
                 if (boxSize == 2) continue;
                 rotated[i] = previous[i + 1] + (boxSize == 4 ? 1 : 0);

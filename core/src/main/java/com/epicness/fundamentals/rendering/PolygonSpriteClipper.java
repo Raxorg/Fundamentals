@@ -3,6 +3,7 @@ package com.epicness.fundamentals.rendering;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.utils.NumberUtils;
 
 /**
  * Clips sprite quads against a convex polygon on the CPU.
@@ -276,10 +277,10 @@ public final class PolygonSpriteClipper {
             // means "outside". (A distance of exactly -0.0 is treated as
             // outside too, which at worst costs one redundant clip pass that
             // returns the quad unchanged.)
-            final int s0 = Float.floatToRawIntBits(nx * (x0 - ax) + ny * (y0 - ay));
-            final int s1 = Float.floatToRawIntBits(nx * (x1 - ax) + ny * (y1 - ay));
-            final int s2 = Float.floatToRawIntBits(nx * (x2 - ax) + ny * (y2 - ay));
-            final int s3 = Float.floatToRawIntBits(nx * (x3 - ax) + ny * (y3 - ay));
+            final int s0 = NumberUtils.floatToRawIntBits(nx * (x0 - ax) + ny * (y0 - ay));
+            final int s1 = NumberUtils.floatToRawIntBits(nx * (x1 - ax) + ny * (y1 - ay));
+            final int s2 = NumberUtils.floatToRawIntBits(nx * (x2 - ax) + ny * (y2 - ay));
+            final int s3 = NumberUtils.floatToRawIntBits(nx * (x3 - ax) + ny * (y3 - ay));
 
             // Every vertex outside the same half-plane: invisible.
             if ((s0 & s1 & s2 & s3) < 0) {

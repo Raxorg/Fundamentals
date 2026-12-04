@@ -1,5 +1,6 @@
 package com.epicness.fundamentals.logic.fallingblocks;
 
+import java.util.Arrays;
 import java.util.Objects;
 
 /** Configure before creating a board. Time settings use simulation ticks and gravity uses cells per tick. */
@@ -26,13 +27,57 @@ public final class FallingBlocksRules<P extends BlockPiece> implements Cloneable
     public P cornerSpinPiece;
     public int fullSpinKick = -1;
 
-    public int[] clearAttack = {0}, miniAttack = {0}, spinAttack = {0};
+    public int[] clearAttack, miniAttack, spinAttack;
     public int extraLineAttack = 0, difficultClearRows = 4;
     public int allClearAttack = 0, backToBackBonus = 0, surgeThreshold = Integer.MAX_VALUE, surgeBase = 0;
     public int attackMarginTicks = 0;
     public double attackIncreasePerSecond = 0, comboMultiplier = 0, comboMinimumLog = 0;
 
-    @SuppressWarnings("unchecked")
+    public FallingBlocksRules() {
+        clearAttack = new int[] {0};
+        miniAttack = new int[] {0};
+        spinAttack = new int[] {0};
+    }
+
+    private FallingBlocksRules(FallingBlocksRules<P> rules) {
+        kicks = rules.kicks;
+        ticksPerSecond = rules.ticksPerSecond;
+        bufferRows = rules.bufferRows;
+        minColumns = rules.minColumns;
+        spawnColumnOffset = rules.spawnColumnOffset;
+        spawnRowOffset = rules.spawnRowOffset;
+        lockTicks = rules.lockTicks;
+        moveResetLimit = rules.moveResetLimit;
+        spawnFallFraction = rules.spawnFallFraction;
+        gravity = rules.gravity;
+        gravityIncreasePerSecond = rules.gravityIncreasePerSecond;
+        gravityMarginTicks = rules.gravityMarginTicks;
+        dasTicks = rules.dasTicks;
+        arrTicks = rules.arrTicks;
+        softDropFactor = rules.softDropFactor;
+        softDropMinimum = rules.softDropMinimum;
+        extraRotationLimit = rules.extraRotationLimit;
+        extraRotationGravity = rules.extraRotationGravity;
+        clutchClear = rules.clutchClear;
+        immobileMinis = rules.immobileMinis;
+        cornerSpinPiece = rules.cornerSpinPiece;
+        fullSpinKick = rules.fullSpinKick;
+
+        clearAttack = copyTable(rules.clearAttack);
+        miniAttack = copyTable(rules.miniAttack);
+        spinAttack = copyTable(rules.spinAttack);
+        extraLineAttack = rules.extraLineAttack;
+        difficultClearRows = rules.difficultClearRows;
+        allClearAttack = rules.allClearAttack;
+        backToBackBonus = rules.backToBackBonus;
+        surgeThreshold = rules.surgeThreshold;
+        surgeBase = rules.surgeBase;
+        attackMarginTicks = rules.attackMarginTicks;
+        attackIncreasePerSecond = rules.attackIncreasePerSecond;
+        comboMultiplier = rules.comboMultiplier;
+        comboMinimumLog = rules.comboMinimumLog;
+    }
+
     FallingBlocksRules<P> snapshot() {
         Objects.requireNonNull(kicks, "kicks");
         if (ticksPerSecond < 1 || minColumns < 1 || bufferRows < 0 || lockTicks < 1 ||
@@ -43,20 +88,12 @@ public final class FallingBlocksRules<P extends BlockPiece> implements Cloneable
             !nonnegative(attackIncreasePerSecond) || !nonnegative(comboMultiplier) || !nonnegative(comboMinimumLog)) {
             throw new IllegalArgumentException("Invalid falling-block rules");
         }
-        try {
-            FallingBlocksRules<P> copy = (FallingBlocksRules<P>) super.clone();
-            copy.clearAttack = copyTable(clearAttack);
-            copy.miniAttack = copyTable(miniAttack);
-            copy.spinAttack = copyTable(spinAttack);
-            return copy;
-        } catch (CloneNotSupportedException impossible) {
-            throw new AssertionError(impossible);
-        }
+        return new FallingBlocksRules<>(this);
     }
 
     private static int[] copyTable(int[] table) {
         if (table.length == 0) throw new IllegalArgumentException("Attack tables require an entry for zero lines");
-        return table.clone();
+        return Arrays.copyOf(table, table.length);
     }
 
     private static boolean nonnegative(double value) {

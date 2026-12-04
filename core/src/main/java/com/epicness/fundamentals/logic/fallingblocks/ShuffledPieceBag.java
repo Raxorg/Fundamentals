@@ -1,5 +1,6 @@
 package com.epicness.fundamentals.logic.fallingblocks;
 
+import java.util.Arrays;
 import java.util.Objects;
 
 /** Seeded shuffle bag. Lookahead of up to one full bag is available across a shuffle boundary. */
@@ -11,10 +12,10 @@ public final class ShuffledPieceBag<P extends BlockPiece> implements PieceSource
 
     public ShuffledPieceBag(P[] order) {
         if (order.length == 0) throw new IllegalArgumentException("Bag must contain at least one piece");
-        this.order = order.clone();
+        this.order = Arrays.copyOf(order, order.length);
         for (int i = 0; i < order.length; i++) Objects.requireNonNull(this.order[i], "bag entry");
-        current = order.clone();
-        next = order.clone();
+        current = Arrays.copyOf(order, order.length);
+        next = Arrays.copyOf(order, order.length);
     }
 
     @Override
@@ -40,7 +41,7 @@ public final class ShuffledPieceBag<P extends BlockPiece> implements PieceSource
 
     @Override
     public P peek(int offset) {
-        if (offset < 0 || offset >= order.length) throw new IndexOutOfBoundsException(offset);
+        if (offset < 0 || offset >= order.length) throw new IndexOutOfBoundsException("Index out of range: " + offset);
         int slot = index + offset;
         return slot < current.length ? current[slot] : next[slot - current.length];
     }
