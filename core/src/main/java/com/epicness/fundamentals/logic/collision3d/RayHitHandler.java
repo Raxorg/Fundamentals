@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.PerspectiveCamera;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.math.collision.Ray;
 import com.badlogic.gdx.utils.DelayedRemovalArray;
+import com.epicness.fundamentals.logic.LogicHandler;
 import com.epicness.fundamentals.stuff.shapes.tridimensional.Hit2D;
 import com.epicness.fundamentals.stuff.shapes.tridimensional.Line3D;
 import com.epicness.fundamentals.stuff.shapes.tridimensional.Screen3D;
@@ -12,18 +13,21 @@ import com.epicness.fundamentals.stuff.shapes.tridimensional.ScreenHit3D;
 import com.epicness.fundamentals.utils.CollisionUtils;
 import com.epicness.fundamentals.utils.HitCalculator;
 
-public class RayHitHandler {
+@SuppressWarnings("rawtypes")
+public class RayHitHandler extends LogicHandler {
 
-    private final Line3D line;
+    private Line3D line;
     private float lineLength;
-    private final DelayedRemovalArray<ScreenHit3D> hits;
-    private final Hit2D hit2D;
+    private DelayedRemovalArray<ScreenHit3D> hits;
+    private Hit2D hit2D;
     private ScreenHit3D closestHit3D;
     // Optimization
-    private final Vector3 aux;
+    private Vector3 aux;
 
-    public RayHitHandler() {
+    @Override
+    protected void init() {
         line = new Line3D();
+        closestHit3D = null;
         lineLength = 50f;
         hits = new DelayedRemovalArray<>();
         aux = new Vector3();
@@ -77,7 +81,7 @@ public class RayHitHandler {
     private Hit2D processClosestHit() {
         Screen3D<?> screen = closestHit3D.screen();
         hit2D.setScreen(screen);
-        HitCalculator.calculateHit(screen, closestHit3D.location(), hit2D);
+        HitCalculator.calculateHit(screen, closestHit3D.location(), hit2D, this.screen.getViewportSize());
         return hit2D;
     }
 }
