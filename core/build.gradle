@@ -23,7 +23,8 @@ tasks.named('processResources') {
 
 tasks.named('jar') {
   exclude 'com/epicness/fundamentals/logic/fallingblocks/TetrisVerification.class',
-          'com/epicness/fundamentals/logic/fallingblocks/TetrisVerification$*.class'
+          'com/epicness/fundamentals/logic/fallingblocks/TetrisVerification$*.class',
+          'com/epicness/super/**'
 }
 
 tasks.named('sourcesJar') {

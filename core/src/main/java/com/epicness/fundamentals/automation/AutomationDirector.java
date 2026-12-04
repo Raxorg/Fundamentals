@@ -1,11 +1,6 @@
 package com.epicness.fundamentals.automation;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.files.FileHandle;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.PixmapIO;
-import com.badlogic.gdx.utils.BufferUtils;
-import com.badlogic.gdx.utils.ScreenUtils;
 import com.epicness.fundamentals.input.SharedInput;
 
 import java.util.ArrayDeque;
@@ -191,20 +186,8 @@ public class AutomationDirector {
     private void takeSnapshot(String name) {
         try {
             String fileNameWithExt = name.endsWith(".png") ? name : name + ".png";
-            FileHandle file = Gdx.files.absolute(screenshotDirectory).child(fileNameWithExt);
-            int width = Gdx.graphics.getBackBufferWidth();
-            int height = Gdx.graphics.getBackBufferHeight();
-            byte[] pixels = ScreenUtils.getFrameBufferPixels(0, 0, width, height, true);
-            Pixmap pixmap = new Pixmap(width, height, Pixmap.Format.RGBA8888);
-            try {
-                BufferUtils.copy(pixels, 0, pixmap.getPixels(), pixels.length);
-                file.parent().mkdirs();
-                PixmapIO.writePNG(file, pixmap);
-            } finally {
-                pixmap.dispose();
-            }
-
-            Gdx.app.log("AutomationDirector", "Snapshot saved to: " + file.path());
+            String path = SnapshotCapture.write(screenshotDirectory, fileNameWithExt);
+            Gdx.app.log("AutomationDirector", "Snapshot saved to: " + path);
         } catch (RuntimeException exception) {
             if (failOnCaptureError) {
                 throw new IllegalStateException("Failed to take snapshot: " + name, exception);
