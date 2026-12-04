@@ -21,7 +21,6 @@ public class RayHitHandler {
     private ScreenHit3D closestHit3D;
     // Optimization
     private final Vector3 aux;
-    private Screen3D<?> auxScreen;
 
     public RayHitHandler() {
         line = new Line3D();
@@ -76,9 +75,9 @@ public class RayHitHandler {
     }
 
     private Hit2D processClosestHit() {
-        auxScreen = closestHit3D.screen();
-        hit2D.setScreen(auxScreen);
-        HitCalculator.calculateHit(auxScreen, closestHit3D.location(), hit2D);
+        Screen3D<?> screen = closestHit3D.screen();
+        hit2D.setScreen(screen);
+        HitCalculator.calculateHit(screen, closestHit3D.location(), hit2D);
         return hit2D;
     }
 }
