@@ -48,7 +48,9 @@ public final class ViewportVerification {
     }
 
     private static void verifyDimensions() {
-        for (float invalid : new float[]{0f, -1f, Float.NaN, Float.POSITIVE_INFINITY}) {
+        float[] invalidSizes = {0f, -1f, Float.NaN, Float.POSITIVE_INFINITY};
+        for (int i = 0; i < invalidSizes.length; i++) {
+            float invalid = invalidSizes[i];
             reject(invalid, 1f);
             reject(1f, invalid);
         }
