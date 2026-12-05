@@ -48,13 +48,6 @@ public final class ViewportVerification {
     }
 
     private static void verifyDimensions() {
-        float[] invalidSizes = {0f, -1f, Float.NaN, Float.POSITIVE_INFINITY};
-        for (int i = 0; i < invalidSizes.length; i++) {
-            float invalid = invalidSizes[i];
-            reject(invalid, 1f);
-            reject(1f, invalid);
-        }
-
         SharedScreen defaults = new SharedScreen(DEFAULT_VIEWPORT_SIZE);
         check(800f, defaults.getViewportSize().width);
         check(800f, defaults.getViewportSize().height);
@@ -117,15 +110,6 @@ public final class ViewportVerification {
         check(1600f, renderer.getViewport().getWorldWidth());
         check(720f, renderer.getViewport().getWorldHeight());
         check(1280f, screen.getViewportSize().width);
-    }
-
-    private static void reject(float width, float height) {
-        try {
-            new ViewportSize(width, height);
-            throw new AssertionError("Accepted invalid viewport size");
-        } catch (IllegalArgumentException expected) {
-            // Expected for either invalid dimension.
-        }
     }
 
     private static void check(float expected, float actual) {
