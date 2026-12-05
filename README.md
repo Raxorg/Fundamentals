@@ -29,6 +29,33 @@ In the Android module, add the companion AAR using the same coordinates and vers
 implementation "io.github.raxorg:fundamentals:0.1.0:android-assets@aar"
 ```
 
+## Shared flow fields
+
+Use `com.epicness.fundamentals.logic.navigation.FlowField` for four-direction movement at one unit per cell. Keep one field and one input buffer per map. Rebuild when the host changes the map or goals, then share the result across agents.
+
+```java
+FlowField field = new FlowField();
+FlowField.Inputs inputs = new FlowField.Inputs();
+GridPoint2 waypoint = new GridPoint2();
+
+// On map changes, supply inclusive rectangles and goals in priority order.
+inputs.clear();
+inputs.block(0, -2, 0, 2);
+inputs.block(3, 1);
+inputs.goal(6, 0);
+inputs.goal(6, 3, 7, 4);
+field.rebuild(-8, -5, 16, 11, inputs); // left, bottom, width, height
+
+// Reuse the output for each agent when it reaches its current waypoint.
+if (field.nextWaypoint(x, y, waypoint)) {
+    agent.moveTo(waypoint.x, waypoint.y);
+}
+```
+
+`selectedGoal(x, y)` returns the zero-based goal index, with earlier goals winning ties. Blockers override goals. At a goal or an unreachable cell, `nextWaypoint` returns false. Use `isGoal` to distinguish arrival.
+
+For sparse maps, call `field.rebuild(columns, rows, inputs)` with two strictly increasing libGDX `IntArray` axes. Retain obstacle and goal boundaries, adjacent open lanes, and all query coordinates. Lookup is exact. The host must keep every represented edge between walkable endpoints clear along its entire length. Each edge costs its Manhattan length, so follow a waypoint all the way across any skipped cells. Use `columnCount()`, `columnAt(i)`, `rowCount()` and `rowAt(i)` to visit retained coordinates.
+
 ## Gradle
 
 This project uses [Gradle](http://gradle.org/) to manage dependencies.
