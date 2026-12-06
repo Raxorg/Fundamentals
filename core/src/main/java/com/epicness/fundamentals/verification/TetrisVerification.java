@@ -14,13 +14,17 @@ public final class TetrisVerification {
     private TetrisVerification() {
     }
 
-    /** Runs after libGDX initializes and the bundled assets are available. */
+    /**
+     * Runs after libGDX initializes and the bundled assets are available.
+     */
     public static void verify() {
         TetrisChecks.run(TetrisPresets.leagueInspired());
         Gdx.app.log("Verification", SUCCESS);
     }
 
-    /** Runs from the headless Gradle task with the filesystem path to the kick table. */
+    /**
+     * Runs from the headless Gradle task with the filesystem path to the kick table.
+     */
     public static void main(String[] args) {
         String table = new FileHandle(args[0]).readString("UTF-8");
         TetrisChecks.run(TetrisPresets.leagueInspired(new SrsPlusKickTable(table)));

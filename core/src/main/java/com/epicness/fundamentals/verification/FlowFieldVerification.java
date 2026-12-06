@@ -4,7 +4,9 @@ import com.badlogic.gdx.math.GridPoint2;
 import com.badlogic.gdx.utils.IntArray;
 import com.epicness.fundamentals.logic.navigation.FlowField;
 
-/** Public API checks on a plain grid, independent of any game's world or terrain. */
+/**
+ * Public API checks on a plain grid, independent of any game's world or terrain.
+ */
 public final class FlowFieldVerification {
 
     public static void verify() {
