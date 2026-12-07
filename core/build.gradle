@@ -1,7 +1,6 @@
 apply plugin: 'maven-publish'
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 
-def releaseVersion = '0.1.0'
 def fundamentalsAssets = fileTree(rootProject.file('assets')) { include 'fundamentals/**' }
 
 dependencies {
@@ -19,6 +18,13 @@ tasks.named('processResources') {
   from fundamentalsAssets
 }
 
+tasks.withType(Jar).configureEach {
+  from(rootProject.file('LICENSE')) {
+    into 'META-INF'
+    rename { 'LICENSE-Fundamentals.txt' }
+  }
+}
+
 tasks.named('jar') {
   exclude 'com/epicness/super/**'
 }
@@ -26,7 +32,6 @@ tasks.named('jar') {
 def androidAssetsAar = tasks.register('androidAssetsAar', Zip) {
   archiveBaseName = 'fundamentals'
   archiveClassifier = 'android-assets'
-  archiveVersion = releaseVersion
   archiveExtension = 'aar'
   destinationDirectory = layout.buildDirectory.dir('libs')
   preserveFileTimestamps = false
@@ -49,8 +54,16 @@ publishing {
       from components.java
       groupId = 'io.github.raxorg'
       artifactId = 'fundamentals'
-      version = releaseVersion
       artifact androidAssetsAar
+      pom {
+        licenses {
+          license {
+            name = 'MIT License'
+            url = 'https://opensource.org/license/mit'
+            distribution = 'repo'
+          }
+        }
+      }
     }
   }
 }

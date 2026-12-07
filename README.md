@@ -1,16 +1,51 @@
 # Fundamentals
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/tommyettinger/gdx-liftoff).
+Fundamentals is a [libGDX](https://libgdx.com/) library for managing screens, assets, input, game logic and rendering. It includes shared flow fields for grid navigation, a [falling-block engine](core/src/main/java/com/epicness/fundamentals/logic/fallingblocks/readme.md) and a runnable demo.
 
-This template contains the fundamentals package which comes packed with a ton of time-saving code for:
-- Asset management
-- Screen management
-- Game object organization
-- Game logic organization
-- Rendering pipeline
-- Input handling
-- Various useful utils
-- And much more
+## Install with Gradle
+
+Add JitPack to the dependency repositories used by your modules.
+
+```groovy
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+```
+
+Set the version in your project's `gradle.properties`. Use the numeric version without a `v` prefix.
+
+```properties
+fundamentalsVersion=0.3.0
+```
+
+Add Fundamentals to your core module's dependencies. Use `api` so platform modules can access its classes.
+
+```groovy
+dependencies {
+    api "com.github.Raxorg:Fundamentals:$fundamentalsVersion"
+}
+```
+
+Upgrading from 0.2.0? See the [migration notes](CHANGELOG.md#upgrading-from-020) for changes to viewports, ray hits and polygon drawing.
+
+### Platform setup
+
+**Desktop** loads shared assets from the JAR. No extra asset dependency is required.
+
+**Android** needs the companion AAR in the Android module's `dependencies` block.
+
+```groovy
+implementation "com.github.Raxorg:Fundamentals:$fundamentalsVersion:android-assets@aar"
+```
+
+**HTML** needs the sources JAR in the HTML module's `dependencies` block.
+
+```groovy
+implementation "com.github.Raxorg:Fundamentals:$fundamentalsVersion:sources"
+```
+
+Add `<inherits name="com.epicness.Fundamentals" />` to your GWT module to preload the shared assets. See the [HTML build](html/build.gradle) and [GWT module](html/src/main/java/com/epicness/fundamentals/GdxDefinition.gwt.xml) for the corresponding backend and dependency sources.
 
 ## Platforms
 
@@ -18,16 +53,6 @@ This template contains the fundamentals package which comes packed with a ton of
 - `lwjgl3`: Primary desktop platform using LWJGL3.
 - `android`: Android mobile platform. Needs Android SDK.
 - `html`: Web platform using GWT and WebGL. Supports only Java projects.
-
-## Library assets
-
-The Fundamentals JAR contains the shared assets for desktop. In HTML builds, the `com.epicness.Fundamentals` GWT module registers them for preloading.
-
-In the Android module, add the companion AAR using the same coordinates and version as your Fundamentals dependency, with the `android-assets` classifier. For example, with the Maven publication in this repository:
-
-```groovy
-implementation "io.github.raxorg:fundamentals:0.1.0:android-assets@aar"
-```
 
 ## Shared flow fields
 
@@ -58,7 +83,7 @@ For sparse maps, call `field.rebuild(columns, rows, inputs)` with two strictly i
 
 ## Gradle
 
-This project uses [Gradle](http://gradle.org/) to manage dependencies.
+Use JDK 17 to build this repository. `./gradlew :core:publishToMavenLocal` publishes `io.github.raxorg:fundamentals` locally using `fundamentalsVersion`. When releasing, tag the commit with the exact value of `fundamentalsVersion` so the JitPack dependency uses the same version.
 The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
 Useful Gradle tasks and flags:
 
@@ -66,8 +91,14 @@ Useful Gradle tasks and flags:
 - `clean`: removes `build` folders, which store compiled classes and built archives.
 - `html:dist`: compiles GWT sources. The compiled application can be found at `html/build/dist`: you can use any HTTP server to deploy it.
 - `html:superDev`: compiles GWT sources and runs the application in SuperDev mode. It will be available at [localhost:8080/html](http://localhost:8080/html). Use only during development.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
+- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/lib`.
 - `lwjgl3:run`: starts the application.
 
 Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
 For example, `core:clean` removes `build` folder only from the `core` project.
+
+## License
+
+Luis Frontanilla licenses the Fundamentals code and documentation under the [MIT License](LICENSE). This grant covers all releases, including `v0.1.0` and `v0.2.0`.
+
+Third-party libraries such as libGDX, gdx-controllers, gdx-vfx and ShapeDrawer retain their own licenses. Any third-party assets remain subject to their original terms.
