@@ -164,6 +164,10 @@ public class Line implements ShapeDrawable, Movable {
         rotate(degrees - angleDeg);
     }
 
+    public float getLength() {
+        return length;
+    }
+
     public Color getColorA() {
         return colorA;
     }
