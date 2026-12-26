@@ -58,11 +58,11 @@ public class TiledSpriteGrid {
         ScissorStack.calculateScissors(camera, shapeDrawer.getBatch().getTransformMatrix(), bounds, scissors);
         boolean pop = ScissorStack.pushScissors(scissors);
         // Background
-        background.drawDebug(null, shapeDrawer);
+        background.drawDebug(shapeDrawer);
         // Sprites
         for (int column = 0; column < sprites.length; column++) {
             for (int row = 0; row < sprites[column].length; row++) {
-                sprites[column][row].drawDebug(null, shapeDrawer);
+                sprites[column][row].drawDebug(shapeDrawer);
             }
         }
         // Returning to normal rendering
