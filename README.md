@@ -13,10 +13,12 @@ repositories {
 }
 ```
 
-Set the version in your project's `gradle.properties`. Use the numeric version without a `v` prefix.
+Align the library and backend versions in your project's `gradle.properties`. Use the numeric version without a `v` prefix.
 
 ```properties
-fundamentalsVersion=0.3.0
+fundamentalsVersion=0.4.0
+gdxVersion=1.14.2
+gdxControllersVersion=2.2.4
 ```
 
 Add Fundamentals to your core module's dependencies. Use `api` so platform modules can access its classes.
@@ -26,6 +28,8 @@ dependencies {
     api "com.github.Raxorg:Fundamentals:$fundamentalsVersion"
 }
 ```
+
+Upgrading from 0.3.0? See the [migration notes](CHANGELOG.md#upgrading-from-030) for shader paths and line drawing.
 
 Upgrading from 0.2.0? See the [migration notes](CHANGELOG.md#upgrading-from-020) for changes to viewports, ray hits and polygon drawing.
 
@@ -52,7 +56,8 @@ Add `<inherits name="com.epicness.Fundamentals" />` to your GWT module to preloa
 - `core`: Main module with the application logic shared by all platforms.
 - `lwjgl3`: Primary desktop platform using LWJGL3.
 - `android`: Android mobile platform. Needs Android SDK.
-- `html`: Web platform using GWT and WebGL. Supports only Java projects.
+- html: Web platform using GWT and WebGL. Supports only Java projects.
+- utomation: Generates Java asset descriptors and paths for the library.
 
 ## Shared flow fields
 
@@ -83,6 +88,8 @@ For sparse maps, call `field.rebuild(columns, rows, inputs)` with two strictly i
 
 ## Gradle
 
+The platform builds follow [GDX-Liftoff 1.14.2.5](https://github.com/libgdx/gdx-liftoff/releases/tag/v1.14.2.5). Core targets Java 11 and packages the shared assets for library consumers. The HTML demo loads those resources through the same GWT module as a consuming game.
+
 Use JDK 17 to build this repository. `./gradlew :core:publishToMavenLocal` publishes `io.github.raxorg:fundamentals` locally using `fundamentalsVersion`. When releasing, tag the commit with the exact value of `fundamentalsVersion` so the JitPack dependency uses the same version.
 The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
 Useful Gradle tasks and flags:
@@ -90,9 +97,11 @@ Useful Gradle tasks and flags:
 - `build`: builds sources and archives of every project.
 - `clean`: removes `build` folders, which store compiled classes and built archives.
 - `html:dist`: compiles GWT sources. The compiled application can be found at `html/build/dist`: you can use any HTTP server to deploy it.
-- `html:superDev`: compiles GWT sources and runs the application in SuperDev mode. It will be available at [localhost:8080/html](http://localhost:8080/html). Use only during development.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/lib`.
-- `lwjgl3:run`: starts the application.
+- `html:superDev`: compiles GWT sources and runs the application in SuperDev mode. It will be available at [localhost:8080](http://localhost:8080/index.html). Use only during development.
+- `lwjgl3:jar`: builds the runnable desktop JAR in `lwjgl3/build/libs`.
+- `lwjgl3:jarWin`, `lwjgl3:jarLinux` and `lwjgl3:jarMac` build platform-specific JARs.
+- `lwjgl3:run` starts the application.
+- `automation:jar` builds the asset code generator without running it.
 
 Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
 For example, `core:clean` removes `build` folder only from the `core` project.

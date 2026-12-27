@@ -155,3 +155,5 @@ Thumbs.db
 
 # Project exclude paths
 /automation/build/
+/.kotlin/
+/lwjgl3/src/main/resources/META-INF/native-image/Fundamentals/resource-config.json

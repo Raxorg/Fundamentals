@@ -1,6 +1,8 @@
 apply plugin: 'maven-publish'
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 
+eclipse.project.name = appName + '-core'
+
 def fundamentalsAssets = fileTree(rootProject.file('assets')) { include 'fundamentals/**' }
 
 dependencies {
@@ -10,6 +12,10 @@ dependencies {
   api "com.crashinvaders.vfx:gdx-vfx-core:$gdxVfxCoreVersion"
   api "com.crashinvaders.vfx:gdx-vfx-effects:$gdxVfxEffectsVersion"
   api "space.earlygrey:shapedrawer:$shapeDrawerVersion"
+
+  if (enableGraalNative == 'true') {
+    implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
+  }
 }
 
 java { withSourcesJar() }

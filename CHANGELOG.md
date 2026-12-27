@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.0
+
+### Highlights
+
+- Update libGDX from 1.12.1 to 1.14.2 and gdx-controllers from 2.2.3 to 2.2.4.
+- Align the demo with GDX-Liftoff 1.14.2.5, including the DocStr GWT plugin and Construo desktop packaging.
+- Call drawDebug(shapeDrawer)` on `SpritePlus`, `DualSprited` and `Text` without passing a null batch.
+- Read a line's configured length with `Line.getLength()`.
+
+### Upgrading from 0.3.0
+
+Set `fundamentalsVersion=0.4.0` and align your platform dependencies with the [installation instructions](README.md#install-with-gradle). Recompile your game.
+
+- **Shader paths.** The shader program loader now passes both paths in each `.sp` file to the configured asset resolver. With the default resolver, change a sibling reference such as `effect.frag` in `shaders/effect.sp` to `shaders/effect.frag`. Update the vertex path the same way.
+- **Line drawing.** The width-first, single-color overload was removed from `ShapeDrawerPlus`. Change `drawer.line(x1, y1, x2, y2, width, color)` to `drawer.line(x1, y1, x2, y2, color, width)`.
+- **HTML.** Use the official `com.badlogicgames.gdx:gdx-backend-gwt` binary and sources at 1.14.2 with GWT 2.11.0.
+- **Android.** The demo targets SDK 36 with a minimum of 21 and uses compile SDK 36, Android Gradle Plugin 9.3.3 and Gradle 9.9.4.
+
 ## 0.3.0 — Building Blocks
 
 ### Highlights

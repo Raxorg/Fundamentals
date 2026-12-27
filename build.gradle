@@ -1,42 +1,49 @@
 buildscript {
   repositories {
     mavenCentral()
-    maven { url 'https://s01.oss.sonatype.org' }
+    gradlePluginPortal()
     mavenLocal()
     google()
-    gradlePluginPortal()
-    maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
-    maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
+    maven { url = 'https://central.sonatype.com/repository/maven-snapshots/' }
   }
   dependencies {
-    classpath "com.android.tools.build:gradle:$androidPluginVersion"
-    classpath "org.wisepersist:gwt-gradle-plugin:$gwtPluginVersion"
+    classpath "com.android.tools.build:gradle:9.3.3"
   }
 }
 
 allprojects {
+  apply plugin: 'eclipse'
   apply plugin: 'idea'
+
+  // This allows you to "Build and run using IntelliJ IDEA", an option in IDEA's Settings.
+  idea {
+    module {
+      outputDir = file('build/classes/java/main')
+      testOutputDir = file('build/classes/java/test')
+    }
+  }
 }
 
 configure(subprojects - project(':android')) {
   apply plugin: 'java-library'
-  sourceCompatibility = 11
+  java.sourceCompatibility = 11
+  java.targetCompatibility = 11
+
   compileJava {
     options.incremental = true
   }
 }
 
 subprojects {
-  version = fundamentalsVersion
+  version = "$fundamentalsVersion"
   ext.appName = 'Fundamentals'
   repositories {
     mavenCentral()
-    maven { url 'https://s01.oss.sonatype.org' }
     // You may want to remove the following line if you have errors downloading dependencies.
     mavenLocal()
-    gradlePluginPortal()
-    maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
-    maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
-    maven { url 'https://jitpack.io' }
+    maven { url = 'https://central.sonatype.com/repository/maven-snapshots/' }
+    maven { url = 'https://jitpack.io' }
   }
 }
+
+eclipse.project.name = 'Fundamentals' + '-parent'

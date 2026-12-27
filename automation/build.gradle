@@ -18,8 +18,10 @@ else {
 }
 
 sourceSets.main.resources.srcDirs += [ rootProject.file('assets').path ]
-mainClassName = 'com.epicness.fundamentals.automation.AutomationLauncher'
-sourceCompatibility = 14
+application.mainClass = 'com.epicness.fundamentals.automation.AutomationLauncher'
+eclipse.project.name = appName + '-automation'
+java.sourceCompatibility = 14
+java.targetCompatibility = 14
 
 dependencies {
   implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
@@ -48,7 +50,7 @@ jar {
   }
 // setting the manifest makes the JAR runnable.
   manifest {
-    attributes 'Main-Class': project.mainClassName
+    attributes 'Main-Class': application.mainClass
   }
 // this last step may help on some OSes that need extra instruction to make runnable JARs.
   doLast {
@@ -91,5 +93,5 @@ if (JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_14)) {
 
 // Equivalent to the jar task; here for compatibility with gdx-setup.
 tasks.register('dist') {
-  dependsOn['jar']
+  dependsOn 'jar'
 }
