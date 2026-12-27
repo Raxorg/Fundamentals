@@ -28,7 +28,7 @@ public abstract class Renderer<S extends Stuff<?>> {
     protected final ShapeRendererPlus shapeRenderer;
     protected final ShapeDrawerPlus shapeDrawer;
 
-    public Renderer() {
+    protected Renderer() {
         this(new SpriteBatch());
     }
 
