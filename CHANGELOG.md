@@ -6,7 +6,7 @@
 
 - Update libGDX from 1.12.1 to 1.14.2 and gdx-controllers from 2.2.3 to 2.2.4.
 - Align the demo with GDX-Liftoff 1.14.2.5, including the DocStr GWT plugin and Construo desktop packaging.
-- Call drawDebug(shapeDrawer)` on `SpritePlus`, `DualSprited` and `Text` without passing a null batch.
+- Call `drawDebug(shapeDrawer)` on `SpritePlus`, `DualSprited` and `Text` without passing a null batch.
 - Read a line's configured length with `Line.getLength()`.
 
 ### Upgrading from 0.3.0

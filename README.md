@@ -56,8 +56,8 @@ Add `<inherits name="com.epicness.Fundamentals" />` to your GWT module to preloa
 - `core`: Main module with the application logic shared by all platforms.
 - `lwjgl3`: Primary desktop platform using LWJGL3.
 - `android`: Android mobile platform. Needs Android SDK.
-- html: Web platform using GWT and WebGL. Supports only Java projects.
-- utomation: Generates Java asset descriptors and paths for the library.
+- `html`: Web platform using GWT and WebGL. Supports only Java projects.
+- `automation`: Generates Java asset descriptors and paths for the library.
 
 ## Shared flow fields
 

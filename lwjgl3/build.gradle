@@ -69,21 +69,17 @@ run {
     jvmArgs += "--enable-native-access=ALL-UNNAMED"
     jvmArgs += "--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED"
   }
-// JDK 22 and later start allowing, to prepare for forcing, restrictions on sun.misc.Unsafe usage.
-// We are restricting Unsafe because with LWJGL 3.4.3, we can without issues, and because it will eventually be required.
-  if (JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_22)) {
+// JDK 23 introduced the option to deny sun.misc.Unsafe memory access.
+  if (JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_23)) {
     jvmArgs += ["--sun-misc-unsafe-memory-access=deny"]
   }
 // On macOS, we need to set this for the run task to allow debugging in IDEA or AS to work.
   if (os.contains('mac')) jvmArgs += "-XstartOnFirstThread"
 }
 
-// These two blocks duplicate the settings for the run task, but should apply to the built JAR.
+// Options shared by the generated launch scripts.
 if (JavaVersion.current().isJava9Compatible()) {
   application.applicationDefaultJvmArgs += ["--enable-native-access=ALL-UNNAMED", "--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED"]
-}
-if (JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_22)) {
-  application.applicationDefaultJvmArgs += ["--sun-misc-unsafe-memory-access=deny"]
 }
 
 jar {
@@ -236,22 +232,28 @@ tasks.register('dist') {
   dependsOn 'jar'
 }
 
-distributions {
-  main {
-    contents {
-      into('libs') {
-        project.configurations.runtimeClasspath.files.findAll { file ->
-          file.getName() != project.tasks.jar.outputs.files.singleFile.name
-        }.each { file ->
-          exclude file.name
-        }
-      }
-    }
-  }
+// The application plugin also copies runtime dependencies already embedded in the fat JAR.
+def desktopJar = tasks.named('jar', Jar).flatMap { it.archiveFile }
+distributions.main.contents {
+  exclude { it.name.endsWith('.jar') && it.name != desktopJar.get().asFile.name }
 }
 
-startScripts.dependsOn(':lwjgl3:jar')
-startScripts.classpath = project.tasks.jar.outputs.files
+startScripts {
+  classpath = files(desktopJar)
+  // The user's JVM can differ from Gradle's. Probe only this option on the selected runtime.
+  doLast {
+    def deny = '--sun-misc-unsafe-memory-access=deny'
+    def insertBefore = { File script, String marker, String command ->
+      def content = script.getText('UTF-8')
+      if (!content.contains(marker)) throw new GradleException("Unexpected launch script format: $script")
+      script.setText(content.replace(marker, command + marker), 'UTF-8')
+    }
+    insertBefore(unixScript, 'exec "$JAVACMD" "$@"',
+      '"$JAVACMD" ' + deny + ' -version >/dev/null 2>&1 && set -- ' + deny + ' "$@"\n')
+    insertBefore(windowsScript, 'set CLASSPATH=',
+      '"%JAVA_EXE%" ' + deny + ' -version >NUL 2>&1 && set DEFAULT_JVM_OPTS=%DEFAULT_JVM_OPTS% ' + deny + '\r\n')
+  }
+}
 
 // Helps if debugging on Linux with an Nvidia GPU.
 // This means StartupHelper won't try to restart the JVM, which can prevent debugging.

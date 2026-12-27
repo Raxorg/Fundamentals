@@ -100,7 +100,6 @@ tasks.register('dist') {
     copy {
       from("webapp") {
         exclude 'index.html' // We edit this HTML file later.
-        exclude 'refresh.png' // We don't need this button; this saves some bytes.
       }
       into outputPath
     }
